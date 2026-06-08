@@ -1,4 +1,4 @@
-public enum Priority {
+enum Priority {
     LOW,
     MEDIUM,
     HIGH,

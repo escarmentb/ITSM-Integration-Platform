@@ -1,4 +1,4 @@
-public enum Impact {
+ enum Impact {
     LOW,
     MEDIUM,
     HIGH

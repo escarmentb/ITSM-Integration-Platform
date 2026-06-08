@@ -1,4 +1,4 @@
-public enum Urgency {
+ enum Urgency {
     LOW,
     MEDIUM,
     HIGH
