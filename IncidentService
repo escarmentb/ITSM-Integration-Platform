@@ -1,0 +1,63 @@
+@Service
+@Transactional
+public class IncidentService {
+
+    private final IncidentRepository repository;
+
+    @Autowired
+    public IncidentService(
+            IncidentRepository repository) {
+        this.repository = repository;
+    }
+
+    public IncidentResponse createIncident(
+            CreateIncidentRequest request) {
+
+        validateRequest(request);
+
+        Incident incident = new Incident();
+        incident.setTitle(request.getTitle());
+        incident.setDescription(
+                request.getDescription());
+        incident.setPriority(
+                request.getPriority());
+        incident.setStatus(Status.OPEN);
+        incident.setCreatedAt(
+                LocalDateTime.now());
+
+        repository.save(incident);
+
+        return convertToResponse(incident);
+    }
+
+    private void validateRequest(
+            CreateIncidentRequest request) {
+
+        if (request == null
+                || request.getTitle() == null
+                || request.getTitle().trim().isEmpty()) {
+
+            throw new ValidationException(
+                    "Title is required");
+        }
+    }
+
+    private IncidentResponse convertToResponse(
+            Incident incident) {
+
+        IncidentResponse response =
+                new IncidentResponse();
+
+        response.setId(incident.getId());
+        response.setTitle(
+                incident.getTitle());
+        response.setDescription(
+                incident.getDescription());
+        response.setPriority(
+                incident.getPriority());
+        response.setStatus(
+                incident.getStatus());
+
+        return response;
+    }
+}
